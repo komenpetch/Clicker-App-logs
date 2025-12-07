@@ -1,0 +1,23 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-1.1.x", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model ClickHistory {
+  id          Int      @id @default(autoincrement())
+  action      String   // "increase" or "decrease"
+  amount      Int      // amount of change
+  oldValue    Int      // value before change
+  newValue    Int      // value after change
+  reason      String?  // reason for change (e.g., "manual_click", "auto_click", "purchase_upgrade")
+  metadata    String?  @db.Text // JSON string for additional data
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("click_history")
+}
